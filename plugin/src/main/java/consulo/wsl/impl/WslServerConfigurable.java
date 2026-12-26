@@ -55,7 +55,7 @@ final class WslServerConfigurable extends RemoteServerConfigurable {
 
     @RequiredUIAccess
     @Override
-    public Component createUIComponent(Disposable parentDisposable) {
+    public void fillForm(FormBuilder form, Disposable parentDisposable) {
         List<String> initial = new ArrayList<>();
         if (!myConfiguration.getDistribution().isEmpty()) {
             initial.add(myConfiguration.getDistribution());
@@ -101,7 +101,7 @@ final class WslServerConfigurable extends RemoteServerConfigurable {
         myListing = CompletableFuture.supplyAsync(WslDistributions::list, myConcurrency.executor())
             .thenAccept(found -> uiAccess.give(() -> updateDistributions(model, found)));
 
-        return FormBuilder.create()
+        form
             .addLabeled(LocalizeValue.localizeTODO("Distribution:"), myDistribution)
             .addLabeled(LocalizeValue.localizeTODO("Linux user:"), myUser)
             .addLabeled(LocalizeValue.localizeTODO("Agent:"), myDownloadAgent)
@@ -109,8 +109,7 @@ final class WslServerConfigurable extends RemoteServerConfigurable {
             .addLabeled(LocalizeValue.localizeTODO("Port (0 - any free):"), myPort)
             .addLabeled(LocalizeValue.localizeTODO("Agent permissions:"), myPermissions)
             .addLabeled(LocalizeValue.localizeTODO("Detect SDKs:"), predefinedBundles)
-            .addLabeled(LocalizeValue.localizeTODO("Always online:"), myReconnect)
-            .build();
+            .addLabeled(LocalizeValue.localizeTODO("Always online:"), myReconnect);
     }
 
     @RequiredUIAccess
